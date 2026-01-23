@@ -228,13 +228,56 @@
             border: 2px solid var(--neon-blue);
             box-shadow: 0 0 30px rgba(0, 242, 255, 0.4);
         }
+
+        /* Slider Styles */
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-out;
+            height: 100%;
+            will-change: transform;
+        }
+        .slider-slide {
+            min-width: 100%;
+            height: 100%;
+            user-select: none;
+        }
+        .slider-nav {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            z-index: 10;
+        }
+        .slider-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+        }
+        .slider-dot.active {
+            background: var(--neon-blue);
+            box-shadow: 0 0 5px var(--neon-blue);
+        }
+        
+        .empty-placeholder {
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #334155;
+        }
     </style>
 </head>
 <body>
 
     <div id="stars-container"></div>
 
-    <!-- Navigasi -->
     <nav class="glass-nav sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20 items-center">
@@ -285,7 +328,6 @@
         </div>
     </nav>
 
-    <!-- Header Section -->
     <header class="pt-20 pb-16 px-4 text-center">
         <div class="max-w-4xl mx-auto">
             <p data-i18n="welcome_text" class="text-white font-cyber text-[10px] md:text-xs tracking-[0.6em] uppercase mb-4 opacity-70">
@@ -298,7 +340,6 @@
                 Jual Akun The Battle Cats Aman Dan Terpercaya
             </p>
 
-            <!-- Bagian Catatan & Deskripsi -->
             <div class="info-card rounded-2xl p-6 md:p-8 text-left mb-16 max-w-3xl mx-auto border-l-4 border-l-cyan-500">
                 <div class="mb-6">
                     <h3 data-i18n="read_description" class="text-cyan-400 font-cyber text-sm mb-3 uppercase tracking-wider underline">Sebelum Membeli Harap Baca Deskripsi Produk / Akun</h3>
@@ -306,7 +347,7 @@
                         <div>
                             <p data-i18n="how_to_order" class="font-bold text-white mb-2">Cara Order :</p>
                             <ul class="list-decimal list-inside space-y-1 ml-2 text-cyan-50">
-                                <li data-i18n="step_1">Lihat Produk Akun Yang Ingin Dibeli.</li>
+                                <li data-i18n="step_1">Pilih Produk Akun Yang Ingin Dibeli.</li>
                                 <li data-i18n="step_2">Klik Hubungi Admin Di Pojok Kanan Atas.</li>
                                 <li data-i18n="step_3">Chat Admin Melalui WhatsApp / Facebook.</li>
                             </ul>
@@ -386,14 +427,11 @@
         </div>
     </header>
 
-    <!-- Grid Katalog -->
     <main id="katalog" class="max-w-7xl mx-auto px-4 pb-32">
         <div id="account-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Konten JS -->
         </div>
     </main>
 
-    <!-- Footer -->
     <footer class="bg-black border-t border-cyan-900/30 py-12">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <div class="flex flex-col items-center gap-6">
@@ -431,17 +469,15 @@
         </div>
     </footer>
 
-    <!-- Image Preview Modal -->
     <div id="preview-modal" class="fixed inset-0 z-[100] hidden bg-black/95 flex items-center justify-center p-4 cursor-zoom-out" onclick="closePreview()">
         <div class="absolute top-6 right-6 flex gap-4">
              <button class="text-white text-3xl hover:text-cyan-400 transition-colors">
                 <i class="fas fa-times"></i>
             </button>
         </div>
-        <img id="preview-img" src="" alt="Pratinjau Akun" class="rounded-lg object-contain modal-animate" onclick="event.stopPropagation()">
+        <img id="preview-img" src="" alt="" class="rounded-lg object-contain modal-animate" onclick="event.stopPropagation()">
     </div>
 
-    <!-- Admin Modal -->
     <div id="admin-modal" class="fixed inset-0 z-[70] hidden bg-black/90 backdrop-blur-xl flex items-center justify-center p-4">
         <div class="bg-zinc-950 w-full max-w-md rounded-2xl border-2 border-cyan-500/50 p-8 relative shadow-[0_0_50px_rgba(0,242,255,0.2)] modal-animate">
             <button onclick="closeModal('admin-modal')" class="absolute top-4 right-4 text-slate-500 hover:text-white">
@@ -483,7 +519,7 @@
                 hero_subtitle: "Jual Akun The Battle Cats Aman Dan Terpercaya",
                 read_description: "Sebelum Membeli Harap Baca Deskripsi Produk / Akun",
                 how_to_order: "Cara Order :",
-                step_1: "Lihat Produk Akun Yang Ingin Dibeli.",
+                step_1: "Pilih Produk Akun Yang Ingin Dibeli.",
                 step_2: "Klik Hubungi Admin Di Pojok Kanan Atas.",
                 step_3: "Chat Admin Melalui WhatsApp / Facebook.",
                 payment_methods: "* Metode Pembayaran",
@@ -506,7 +542,8 @@
                 modal_order_title: "Konfirmasi Order",
                 modal_order_subtitle: "Anda memilih: ",
                 btn_chat: "CHAT ADMIN",
-                click_img: "KLIK GAMBAR"
+                click_img: "KLIK GAMBAR",
+                no_image: "KOSONG"
             },
             en: {
                 nav_home: "Home",
@@ -516,7 +553,7 @@
                 hero_subtitle: "Safe and Trusted Battle Cats Account Store",
                 read_description: "Please Read Product/Account Description Before Buying",
                 how_to_order: "How to Order:",
-                step_1: "Browse the accounts you want to buy.",
+                step_1: "Choose the accounts you want to buy.",
                 step_2: "Click Contact Admin At The Top Right Corner.",
                 step_3: "Chat with Admin via WhatsApp / Facebook.",
                 payment_methods: "* Payment Methods",
@@ -539,7 +576,8 @@
                 modal_order_title: "Order Confirmation",
                 modal_order_subtitle: "You selected: ",
                 btn_chat: "CHAT ADMIN",
-                click_img: "CLICK IMAGE"
+                click_img: "CLICK IMAGE",
+                no_image: "EMPTY"
             },
             jp: {
                 nav_home: "ホーム",
@@ -549,7 +587,7 @@
                 hero_subtitle: "安全で信頼できる「にゃんこ大戦争」販売店",
                 read_description: "購入前に商品説明を必ずお読みください",
                 how_to_order: "注文方法：",
-                step_1: "購入したいアカウント製品を探します。",
+                step_1: "購入したいアカウント製品を選びます。",
                 step_2: "右上の「管理者に連絡」をクリックします。",
                 step_3: "WhatsAppまたはFacebookで連絡してください。",
                 payment_methods: "* お支払い方法",
@@ -572,7 +610,8 @@
                 modal_order_title: "注文確認",
                 modal_order_subtitle: "選択済み：",
                 btn_chat: "連絡する",
-                click_img: "画像をクリック"
+                click_img: "画像をクリック",
+                no_image: "空"
             }
         };
 
@@ -606,16 +645,23 @@
             starsContainer.appendChild(star);
         }
 
+        const defaultImgs = [
+            'https://image2url.com/r2/default/images/1768457559504-776faa25-e854-4aa2-b6be-0d8cf39f35fd.jpg',
+            'https://image2url.com/r2/default/images/1768457559504-776faa25-e854-4aa2-b6be-0d8cf39f35fd.jpg'
+        ];
+
+        const emptyImgs = ["", ""];
+
         const accountData = [
-            { id: 's1', type: 'starter', title: 'AKUN STARTER 01', price: 'Rp 20.000', catfood: '750', rare: '12', superRare: '8', uber: '2', legend: '0', allCats: '22', xp: '1M', progres: 'EoC Ch.1' },
-            { id: 's2', type: 'starter', title: 'AKUN STARTER 02', price: 'Rp 30.000', catfood: '900', rare: '15', superRare: '10', uber: '3', legend: '0', allCats: '28', xp: '1.5M', progres: 'EoC Ch.1' },
-            { id: 's3', type: 'starter', title: 'AKUN STARTER 03', price: 'Rp 40.000', catfood: '1.2K', rare: '18', superRare: '12', uber: '4', legend: '0', allCats: '34', xp: '2M', progres: 'EoC Ch.1' },
-            { id: 'm1', type: 'mid', title: 'AKUN MID GAME 01', price: 'Rp 50.000', catfood: '2.5K', rare: '45', superRare: '30', uber: '15', legend: '1', allCats: '91', xp: '15M', progres: 'ItF Ch.3 Complete' },
-            { id: 'm2', type: 'mid', title: 'AKUN MID GAME 02', price: 'Rp 60.000', catfood: '3.5K', rare: '50', superRare: '35', uber: '18', legend: '1', allCats: '104', xp: '20M', progres: 'ItF Ch.3 Complete' },
-            { id: 'm3', type: 'mid', title: 'AKUN MID GAME 03', price: 'Rp 70.000', catfood: '4.8K', rare: '55', superRare: '40', uber: '22', legend: '2', allCats: '119', xp: '25M', progres: 'CotC Ch.1' },
-            { id: 'e1', type: 'end', title: 'AKUN END GAME 01', price: 'Rp 80.000', catfood: '15K', rare: 'All', superRare: 'All', uber: '65+', legend: '5', allCats: '350+', xp: '99M', progres: 'UL Complete' },
-            { id: 'e2', type: 'end', title: 'AKUN END GAME 02', price: 'Rp 90.000', catfood: '35K', rare: 'All', superRare: 'All', uber: '90+', legend: '8', allCats: '450+', xp: '99M', progres: 'ZL Started' },
-            { id: 'e3', type: 'end', title: 'AKUN END GAME 03', price: 'Rp 100.000', catfood: '60K+', rare: 'All', superRare: 'All', uber: '120+', legend: '12', allCats: '600+', xp: 'MAX', progres: 'End Game' }
+            { id: 's1', type: 'starter', title: 'AKUN STARTER 01 (STOK ABIS)', price: 'Rp 20.000', catfood: '-', rare: '-', superRare: '-', uber: '-', legend: '-', allCats: '-', xp: '-', progres: '-', multiImages: [...emptyImgs] },
+            { id: 's2', type: 'starter', title: 'AKUN STARTER 02 (STOK ABIS)', price: 'Rp 30.000', catfood: '-', rare: '-', superRare: '-', uber: '-', legend: '-', allCats: '-', xp: '-', progres: '-', multiImages: [...emptyImgs] },
+            { id: 's3', type: 'starter', title: 'AKUN STARTER 03 (STOK ABIS)', price: 'Rp 40.000', catfood: '-', rare: '-', superRare: '-', uber: '-', legend: '-', allCats: '-', xp: '-', progres: '-', multiImages: [...emptyImgs] },
+            { id: 'm1', type: 'mid', title: 'AKUN MID GAME 01', price: 'Rp 50.000', catfood: '33000+', rare: '33', superRare: '37', uber: '77', legend: '3', allCats: '179', xp: '46000000+', progres: 'ITF Ch.3 Complate', multiImages: ["https://image2url.com/r2/default/images/1768690396986-175f8e01-42ae-4461-a624-fd885c5d2134.jpg", "https://image2url.com/r2/default/images/1768690432186-cf5f826e-5bdf-4bf2-96b0-fea2be7d2af3.jpg"] },
+            { id: 'm2', type: 'mid', title: 'AKUN MID GAME 02', price: 'Rp 60.000', catfood: '3.5K', rare: '50', superRare: '35', uber: '18', legend: '1', allCats: '104', xp: '20M', progres: 'ItF Ch.3 Complete', multiImages: [...defaultImgs] },
+            { id: 'm3', type: 'mid', title: 'AKUN MID GAME 03 (STOK ABIS)', price: 'Rp 70.000', catfood: '-', rare: '-', superRare: '-', uber: '-', legend: '-', allCats: '-', xp: '-', progres: '-', multiImages: ["", ""] },
+            { id: 'e1', type: 'end', title: 'AKUN END GAME 01', price: 'Rp 80.000', catfood: '15K', rare: 'All', superRare: 'All', uber: '65+', legend: '5', allCats: '350+', xp: '99M', progres: 'UL Complete', multiImages: [...defaultImgs] },
+            { id: 'e2', type: 'end', title: 'AKUN END GAME 02', price: 'Rp 90.000', catfood: '35K', rare: 'All', superRare: 'All', uber: '90+', legend: '8', allCats: '450+', xp: '99M', progres: 'ZL Started', multiImages: [...defaultImgs] },
+            { id: 'e3', type: 'end', title: 'AKUN END GAME 03', price: 'Rp 100.000', catfood: '60K+', rare: 'All', superRare: 'All', uber: '120+', legend: '12', allCats: '600+', xp: 'MAX', progres: 'End Game', multiImages: [...defaultImgs] }
         ];
 
         let currentActiveFilter = 'all';
@@ -648,7 +694,8 @@
             modal.classList.remove('hidden');
         }
 
-        function openPreview(src) {
+        function openPreview(src, isEmpty = false) {
+            if (!src || src.trim() === "") return;
             const modal = document.getElementById('preview-modal');
             const img = document.getElementById('preview-img');
             img.src = src;
@@ -661,6 +708,98 @@
             document.body.style.overflow = ''; 
         }
 
+        const sliderStates = {};
+
+        function initSliderTouch(id, numSlides) {
+            const container = document.getElementById(`slider-container-${id}`);
+            const wrapper = document.getElementById(`slider-wrapper-${id}`);
+            if (!container || !wrapper) return;
+
+            let startX = 0;
+            let currentTranslate = 0;
+            let prevTranslate = 0;
+            let animationID = 0;
+            let currentIndex = 0;
+            let isDragging = false;
+
+            sliderStates[id] = { currentIndex: 0 };
+
+            function touchStart(event) {
+                isDragging = true;
+                startX = getPositionX(event);
+                animationID = requestAnimationFrame(animation);
+                wrapper.style.transition = 'none';
+            }
+
+            function touchMove(event) {
+                if (!isDragging) return;
+                const currentX = getPositionX(event);
+                currentTranslate = prevTranslate + currentX - startX;
+            }
+
+            function touchEnd() {
+                isDragging = false;
+                cancelAnimationFrame(animationID);
+                const movedBy = currentTranslate - prevTranslate;
+
+                if (movedBy < -100 && currentIndex < numSlides - 1) currentIndex += 1;
+                if (movedBy > 100 && currentIndex > 0) currentIndex -= 1;
+
+                setPositionByIndex();
+            }
+
+            function getPositionX(event) {
+                return event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;
+            }
+
+            function animation() {
+                setSliderPosition();
+                if (isDragging) requestAnimationFrame(animation);
+            }
+
+            function setSliderPosition() {
+                wrapper.style.transform = `translateX(${currentTranslate}px)`;
+            }
+
+            function setPositionByIndex() {
+                currentIndex = Math.max(0, Math.min(currentIndex, numSlides - 1));
+                currentTranslate = currentIndex * -container.offsetWidth;
+                prevTranslate = currentTranslate;
+                wrapper.style.transition = 'transform 0.4s ease-out';
+                setSliderPosition();
+                updateDots(id, currentIndex);
+                sliderStates[id].currentIndex = currentIndex;
+            }
+
+            sliderStates[id].goTo = function(index) {
+                currentIndex = index;
+                setPositionByIndex();
+            };
+
+            container.addEventListener('touchstart', touchStart);
+            container.addEventListener('touchend', touchEnd);
+            container.addEventListener('touchmove', touchMove);
+            container.addEventListener('mousedown', touchStart);
+            container.addEventListener('mouseup', touchEnd);
+            container.addEventListener('mouseleave', touchEnd);
+            container.addEventListener('mousemove', touchMove);
+            
+            container.addEventListener('contextmenu', e => e.preventDefault());
+        }
+
+        function updateDots(id, index) {
+            const dots = document.querySelectorAll(`#slider-dots-${id} .slider-dot`);
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function goToSlide(id, index) {
+            if (sliderStates[id] && sliderStates[id].goTo) {
+                sliderStates[id].goTo(index);
+            }
+        }
+
         function renderAkun(filter = 'all') {
             currentActiveFilter = filter;
             const grid = document.getElementById('account-grid');
@@ -670,18 +809,49 @@
             
             filtered.forEach(item => {
                 const labelImg = i18n[currentLang].click_img;
-                // Menggunakan URL gambar yang diberikan user sebagai pengganti placeholder
-                const imgSrc = `https://image2url.com/r2/default/images/1768457559504-776faa25-e854-4aa2-b6be-0d8cf39f35fd.jpg`;
+                const noImgText = i18n[currentLang].no_image;
                 
-                grid.innerHTML += `
-                    <div class="account-card neon-border bg-black/40 rounded-2xl overflow-hidden group flex flex-col h-full">
-                        <div class="image-container h-48 shrink-0" onclick="openPreview('${imgSrc}')">
-                            <img src="${imgSrc}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition duration-500" alt="${item.title}">
-                            <div class="absolute inset-0 flex flex-col items-center justify-center bg-cyan-500/20 opacity-0 group-hover:opacity-100 transition-opacity">
+                let innerImageContent = '';
+                
+                if (item.multiImages && item.multiImages.length > 0) {
+                    const slides = item.multiImages.map((src, idx) => {
+                        const isEmpty = !src || src === "";
+                        return `
+                        <div class="slider-slide relative h-full">
+                            ${isEmpty ? 
+                                `<div class="empty-placeholder">
+                                    <i class="fas fa-image text-3xl mb-2 opacity-20"></i>
+                                    <span class="text-[10px] font-cyber opacity-30">${noImgText}</span>
+                                </div>` :
+                                `<img src="${src}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition duration-500 pointer-events-none" alt="${item.title}">`
+                            }
+                            <div class="absolute inset-0 flex flex-col items-center justify-center bg-cyan-500/20 opacity-0 group-hover:opacity-100 transition-opacity z-20 cursor-pointer" 
+                                 onclick="event.stopPropagation(); openPreview('${src}')">
+                                ${!isEmpty ? `
                                 <i class="fas fa-search-plus text-white text-3xl mb-2"></i>
-                                <span class="text-white font-cyber text-[10px] tracking-widest">${labelImg}</span>
+                                <span class="text-white font-cyber text-[10px] tracking-widest uppercase">${labelImg}</span>` : ''}
                             </div>
                         </div>
+                    `}).join('');
+
+                    const dots = item.multiImages.length > 1 ? item.multiImages.map((_, idx) => `
+                        <div class="slider-dot ${idx === 0 ? 'active' : ''}" onclick="event.stopPropagation(); goToSlide('${item.id}', ${idx})"></div>
+                    `).join('') : '';
+
+                    innerImageContent = `
+                        <div id="slider-container-${item.id}" class="image-container h-48 shrink-0 relative group touch-pan-y overflow-hidden">
+                            <div id="slider-wrapper-${item.id}" class="slider-wrapper">
+                                ${slides}
+                            </div>
+                            <div id="slider-dots-${item.id}" class="slider-nav">
+                                ${dots}
+                            </div>
+                        </div>`;
+                }
+
+                grid.innerHTML += `
+                    <div class="account-card neon-border bg-black/40 rounded-2xl overflow-hidden group flex flex-col h-full">
+                        ${innerImageContent}
                         <div class="p-5 flex flex-col flex-grow">
                             <div class="flex justify-between items-start mb-2">
                                 <h3 class="text-lg font-cyber uppercase group-hover:text-cyan-400 transition-colors text-white">${item.title}</h3>
@@ -708,6 +878,12 @@
                             </div>
                         </div>
                     </div>`;
+                
+                setTimeout(() => {
+                    if (item.multiImages && item.multiImages.length > 1) {
+                        initSliderTouch(item.id, item.multiImages.length);
+                    }
+                }, 0);
             });
         }
 
